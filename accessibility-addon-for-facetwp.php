@@ -12,12 +12,17 @@
 
 namespace MRW\A11yFWP;
 
+add_filter( 'facetwp_assets', __NAMESPACE__ . '\unload_accessibility_script', 10, 999 );
 /**
- * This plugin is an explicit alternative to FacetWP's accessibility script and is not guaranteed to work when it's enabled
+ * Remove accessibility.js script, even if the setting or filter are on
  *
- * @todo I don't actually know if this will override the user-facing setting
+ * @param array $assets array of js files that FWP will load
+ * @return void
  */
-add_filter( 'facetwp_load_a11y', '\__return_false', 999 );
+function unload_accessibility_script( $assets ) {
+	unset( $assets['accessibility.js'] );
+	return $assets;
+}
 
 add_filter( 'facetwp_facet_html', __NAMESPACE__ . '\transform_facet_markup', 10, 2 );
 /**
