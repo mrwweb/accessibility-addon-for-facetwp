@@ -63,6 +63,31 @@ function transform_facet_markup( $output, $params ) {
 			$output .= '</ul></fieldset>';
 			break;
 
+		case 'radio':
+			// Note: The trick to this working was moving the facetwp-radio class and data-value attribute to the `input`. Clicking the label works because the input element still emits a click event when the label is clicked. Leaving that class and attribute on the wrapping list item resulted in two events being fired when the label was clicked.
+			$output  = '';
+			$output .= '<fieldset><legend>' . esc_html( $params['facet']['label'] ) . '</legend><ul>';
+			foreach ( $params['values'] as $value ) {
+				if ( $value['counter'] > 0 || ! $params['facet']['preserve_ghosts'] === 'no' ) {
+					$output .= sprintf(
+						'<li>
+							<input type="radio" id="%3$s"%1$s value="%2$s" class="facetwp-radio%1$s" data-value="%2$s">
+							<label for="%3$s">
+								<span class="facetwp-display-value">%4$s</span>
+								<span class="facetwp-counter">(%5$d)</span>
+							</label>
+						</li>',
+						in_array( $value['facet_value'], $params['selected_values'], true ) ? ' checked' : '',
+						esc_attr( $value['facet_value'] ),
+						'checkbox-' . esc_attr( $value['term_id'] ),
+						esc_html( $value['facet_display_value'] ),
+						$value['counter']
+					);
+				}
+			}
+			$output .= '</ul></fieldset>';
+			break;
+
 		case 'search':
 			// use search landmark and insert a real button
 			$output = '<search>' . $output . '</search>';
