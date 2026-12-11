@@ -65,7 +65,7 @@ function transform_facet_markup( $output, $params ) {
 			$output = str_replace( '<i class="facetwp-icon"></i>', '', $output );
 			// add label to search input
 			$id = $params['facet']['name'];
-			$output = str_replace( '<input', '<label for="' . esc_attr( $id ) . '">' . esc_html__( 'Search', 'afwp' ) . '</label><div class="trec-facetwp-search-wrapper"><input id="' . esc_attr( $id ) . '"', $output );
+			$output = str_replace( '<input', '<label for="' . esc_attr( $id ) . '">' . esc_html__( 'Search', 'afwp' ) . '</label><div class="facetwp-search-wrapper"><input id="' . esc_attr( $id ) . '"', $output );
 			// facetwp-icon class is important to retain event handling
 			$output = str_replace( '</span>', '<button class="facetwp-icon"><span class="afwp-search-submit-text">Submit</span></button></div></span>', $output );
 			// placeholders are bad for UX
