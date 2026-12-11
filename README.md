@@ -14,10 +14,10 @@ This plugin is an alternative to the FacetWP "a11y support" feature / `facetwp_l
 
 ## Currently Supported Facets
 
-### Taxonomy / Checkboxes (Partial facet support)
+### Taxonomy / Checkboxes and Radios (Partial facet support)
 
-- Uses `<input type="checkbox">` and `<label>` with associated `id`/`for` attributes
-- Wraps the list of checkboxes in a `<fieldset>` with a `<legend>` for the facet title
+- Uses `<input type="checkbox">`/`<input type="radio">` and `<label>` with associated `id`/`for` attributes
+- Wraps the list of checkboxes/radios in a `<fieldset>` with a `<legend>` for the facet title
 - Limitations:
   - Works for a "flat" list of checkboxes without expand/collapse or hierarchical nesting
   - Doesn't support ghost facets (I think?)
@@ -43,8 +43,20 @@ This plugin is an alternative to the FacetWP "a11y support" feature / `facetwp_l
 ## Roadmap / Ideas / Known Issues
 
 - Is it possible to render `aria-live="polite"` around the results count? (Markup must be in page source on load to work with all screen readers)
-- Adjust radio buttons to match checkbox markup
 - Add _basic_ support for "Select" facets similar to existing "Sort" facet fix
 - Make hard-coded labels and headings filterable
 - Add an index or other unique key to ensure added `for`/`id` attributes are unique when a facet is added to the page more than once
 - Add support for ghost facets (probably with some use of `disabled` but [beware of the drawbacks](https://adrianroselli.com/2024/02/dont-disable-form-controls.html))
+
+## Changelog
+
+### 1.0.1 (11 Dec 2026)
+
+- Add support for radio facet
+- Remove the FacetWP `accessibility.js` script, even if the setting or filter load it
+- Remove errant CSS class prefix
+- Add phpcs and apply all formatting and checks
+
+### 1.0.0 (12 Nov 2024)
+
+- Initial release

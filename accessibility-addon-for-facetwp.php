@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Accessibility Addon for FacetWP
  * Description: Filters the output of FacetWP facets to use real input elements instead of divs with fake inputs. Does not fully support all facets.
- * Version: 1.0
+ * Version: 1.0.1
  * Author: Mark Root-Wiley, MRW Web Design
  * Author URI: https://MRWweb.com
  * Textdomain: afwp
